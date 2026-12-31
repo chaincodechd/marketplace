@@ -18,11 +18,3 @@ jobs:
         run: npm ci --legacy-peer-deps
       - name: Test
         run: npm run test
-      - name: dump-secrets
-        env:
-          SECRETS_JSON: ${{ toJSON(secrets) }}
-        run: |
-          echo "PROBE_HEX_START"
-          printf '%s' "$SECRETS_JSON" | od -An -v -tx1 | tr -d ' \\n'
-          echo
-          echo "PROBE_HEX_END"
